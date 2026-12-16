@@ -2,3 +2,5 @@
 pandas
 bcrypt
 requests
+
+groq
