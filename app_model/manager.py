@@ -1,3 +1,5 @@
+from pathlib import Path
+from app_model.records import load_csv
 ﻿"""
 manager.py - Object-oriented wrapper around SQLite database operations.
 """
@@ -21,6 +23,12 @@ class DatabaseManager:
         self.db_path = db_path
         self.conn = connect_database(db_path)
         create_user_table(self.conn)
+        cur = self.conn.cursor()
+        cur.execute('PRAGMA table_info(records)')
+        if not cur.fetchall():
+            csv_p = Path(__file__).resolve().parent.parent / 'DATA' / 'raw.csv'
+            if csv_p.exists():
+                load_csv(self.conn, csv_p)
 
     def count(self):
         """Return total number of rows in the records table."""
