@@ -1,6 +1,6 @@
 from pathlib import Path
 from app_model.records import load_csv
-﻿"""
+"""
 manager.py - Object-oriented wrapper around SQLite database operations.
 """
 
