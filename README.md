@@ -20,3 +20,6 @@ A Python and Streamlit web application that fetches global COVID-19 statistics f
 1. Fetch data and build the database: `python fetch_data.py` then `python load_data.py`
 2. Start the Streamlit app: `streamlit run main.py`
 3. Run the automated test suite: `python -m unittest -v test_app.py`
+
+## Live Application
+- **Streamlit Cloud URL:** https://cst1510cw2-bc3qfnfa6gpyk9pr37hnht.streamlit.app
