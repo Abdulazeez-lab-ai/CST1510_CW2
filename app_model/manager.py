@@ -25,7 +25,7 @@ class DatabaseManager:
         create_user_table(self.conn)
         cur = self.conn.cursor()
         cur.execute('PRAGMA table_info(records)')
-        if not cur.fetchall():
+        if Path(self.db_path).resolve() == Path(DB_PATH).resolve() and not cur.fetchall():
             csv_p = Path(__file__).resolve().parent.parent / 'DATA' / 'raw.csv'
             if csv_p.exists():
                 load_csv(self.conn, csv_p)
